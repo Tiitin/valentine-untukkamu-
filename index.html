@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Scrapbook ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fef9f3;
+            --pink: #ffdae0;
+            --blue: #d0e7ff;
+            --green: #d4f0d2;
+            --yellow: #fff9c4;
+            --text: #5a5a5a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Dekorasi Pita / Ribbon */
+        .ribbon {
+            background: #ff85a1;
+            color: white;
+            padding: 10px 50px;
+            transform: rotate(-2deg);
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+            font-weight: 600;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Foto dengan Style Washi Tape */
+        .photo-frame {
+            background: white;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            display: inline-block;
+            margin: 20px;
+            transition: 0.3s;
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: rgba(212, 240, 210, 0.7);
+            border: 1px dashed rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .photo-frame img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Sticky Notes Section */
+        .sticky-note {
+            background: var(--yellow);
+            padding: 20px;
+            width: 200px;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.05);
+            transform: rotate(3deg);
+            margin: 20px;
+            display: inline-block;
+            vertical-align: top;
+            font-family: 'Gochi Hand', cursive; /* Font tulis tangan */
+            font-size: 1.2em;
+        }
+
+        /* Love Meter Feature */
+        .love-meter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px dashed var(--pink);
+        }
+
+        .meter-bg {
+            background: #eee;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .meter-fill {
+            background: var(--pink);
+            height: 100%;
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+
+        /* Hidden Letter */
+        #letter {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 5px;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-main {
+            background: #ff85a1;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,133,161,0.4); }
+
+        #noBtn { background: #d1d1d1; position: absolute; }
+
+        /* Decor Elements */
+        .star { position: absolute; color: var(--pink); font-size: 1.5em; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="ribbon">HAPPY VALENTINE'S DAY, SAYANG! 🎀</div>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <div class="photo-frame" style="transform: rotate(-3deg);">
+                <div class="washi-tape" style="background: var(--pink);"></div>
+                <img src="https://img.sanishtech.com/u/515c42aead61dc1879b6f130eddcb6f5.jpg" alt="Foto Kita">
+                <p>Favoritku! ❤️</p>
+            </div>
+            <div class="photo-frame" style="transform: rotate(4deg);">
+                <div class="washi-tape" style="background: var(--blue);"></div>
+                <img src="https://img.sanishtech.com/u/90076d4c00e3ffab9b64adbbf58abad9.jpg" alt="Foto Kita">
+                <p>Si Paling Gemas ✨</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <div class="sticky-note">
+                "Inget gak pas kita baru awal balikan? aku malu untukm bilang sayang ke kamu haha!" 🌧️
+            </div>
+            <div class="sticky-note" style="background: var(--blue); transform: rotate(-2deg);">
+                "Terima kasih ya sudah selalu sabar dengerin ceritaku yang panjang." 🎧
+            </div>
+            <div class="sticky-note" style="background: var(--green); transform: rotate(1deg);">
+                "I love you more than I love my sleep, and you know I love sleep a lot!" 😴
+            </div>
+        </div>
+
+        <div class="love-meter-box">
+            <h3>Seberapa sayang aku sama kamu hari ini?</h3>
+            <div class="meter-bg">
+                <div id="meterFill" class="meter-fill"></div>
+            </div>
+            <p id="meterText">Klik tombol di bawah buat hitung!</p>
+            <button class="btn-main" onclick="startMeter()">Hitung Sayangku</button>
+        </div>
+
+        <div style="height: 250px; margin-top: 50px; text-align: center; position: relative;">
+            <h2 style="font-weight: 600;">Jadi... Tetap bareng aku terus ya? 🥺</h2>
+            <button class="btn-main" onclick="openLetter()">MAU!</button>
+            <button id="noBtn" class="btn-main" onmouseover="moveNo()">Nggak</button>
+        </div>
+
+        <div id="letter">
+            <h3 style="text-align: center;">Surat Kecil Buat Kamu 💌</h3>
+            <p>Hai kamu,</p>
+            <p>Ini agak aneh, tapi lewat website simpel (tapi penuh perjuangan ngodingnya) ini, aku mau bilang kalau keberadaan kamu itu sangat berarti buat aku.</p>
+            <p>Terima kasih sudah jadi teman hidup, teman berantem, dan teman tertawa yang paling hebat. Terimakasih juga karena sudah mau berusaha berubah untuk hubungan ini Aku janji bakal terus belajar buat jadi yang terbaik buat kamu. <i>Happy Valentine's Day!</i></p>
+            <p style="text-align: right; font-weight: 600;">— Sayangmu</p>
+            
+          
+        </div>
+    </div>
+
+    <script>
+        // Love Meter Function
+        function startMeter() {
+            const fill = document.getElementById('meterFill');
+            const text = document.getElementById('meterText');
+            fill.style.width = '100%';
+            setTimeout(() => {
+                text.innerHTML = "ERROR: Melebihi batas maksimal! ❤️♾️";
+            }, 2000);
+        }
+
+        // Move No Button
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Open Letter & Celebration
+        function openLetter() {
+            document.getElementById('letter').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+            window.scrollTo({
+                top: document.getElementById('letter').offsetTop,
+                behavior: 'smooth'
+            });
+
+            // Create Sparkles
+            for(let i=0; i<20; i++) {
+                createStar();
+            }
+        }
+
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.innerHTML = '✨';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
